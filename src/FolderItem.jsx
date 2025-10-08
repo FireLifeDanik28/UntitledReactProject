@@ -1,11 +1,12 @@
-import { useState } from react
+import { useState } from "react"
 import "./FolderItem.css"
+import FileItem from "./FileItem"
 
-function FolderItem() {
-
-    const files = [
+function FolderItem({name, files}) {
+    const [isExpanded]
+    /*const files = [
         { id: 1, name: 'cp', type: 'pdf', size: '2', sizeUnit: 'TB' }
-    ]
+    ]*/
 
 
         function handleExpanded() {
@@ -31,13 +32,22 @@ function FolderItem() {
         </div>
         <div className="folder-content">
             {isExpanded && files.map(
-                (file) => (
-                    <FileItem key={file.id} name={file.name} type={file.type} size={file.size} unit={file.sizeUnit}/>
+                (node) => {
+                    if (node.type === "file") {
+                        return <FileItem name={node.name} type={node.type} size={node.size} />
+                    } else {
+
+                        return <FolderItem  />
+                    }
+                }
+
+                    <FileTree fileSystem={node.children}/>
+                    //<FileItem key={file.id} name={file.name} type={file.type} size={file.size} unit={file.sizeUnit}/>
                 )
             )}
         </div>
     </>
-  )
+  
 }
 
 export default FolderItem

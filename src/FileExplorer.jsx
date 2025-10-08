@@ -4,7 +4,7 @@ function FileExplorer( fileSystem ) {
   
   return (
     <>
-        <FileTree />
+        <FileTree fileSystem={fileSystem}/>
     </>
   )
 }
